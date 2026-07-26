@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-coral-500 text-white shadow-pop hover:bg-coral-600;
+  }
+
+  .btn-secondary {
+    @apply btn bg-violet-50 text-violet-700 hover:bg-violet-100;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-ink/10 text-ink hover:border-ink/20 bg-white;
+  }
+
+  .card {
+    @apply rounded-xl3 bg-white shadow-card;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border-2 border-ink/10 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/40 outline-none transition-colors focus:border-violet-400;
+  }
+}
+
+/* hide scrollbar for horizontal chip rows etc */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
